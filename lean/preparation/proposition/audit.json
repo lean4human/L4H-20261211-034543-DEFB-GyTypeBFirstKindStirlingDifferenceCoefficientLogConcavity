@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Equality is admitted at either end of the chain. Positivity of p and n makes their predecessors well defined without truncation.",
+      "clause": "parameter-range",
+      "conclusion": "Every admissible triple enters the construction of the same first-kind difference and its coefficient test.",
+      "definitions": "The source compares ordinary integers. Each eligible parameter is positive and maps to the same natural numeral in Lean.",
+      "dependencies": "The chain is stated in Section 5 in both Conjectures 5.1 and 5.2 and is inherited by the type B discussion.",
+      "hypotheses": "The three implications in Lean give exactly the chain one at most j at most p at most n.",
+      "nonvacuity": "The triple n equal to three, p equal to two, and j equal to one satisfies all three comparisons.",
+      "quantifiers": "The universal quantifier ranges over all three parameters, with no upper bound on n.",
+      "scope_and_credit": "These are Gy’s parameters for the difference. They range freely even though the individual input polynomials are fixed.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first input has its constant and quadratic terms. The extra Lean value at index zero is never selected by prefix evaluation.",
+      "clause": "type-b-input",
+      "conclusion": "The construction supplies the real polynomial with coefficient one at exactly the listed even powers and coefficient zero at the other powers.",
+      "definitions": "The finite sum includes one monomial for each integer from zero through the input index, with exponent twice that integer.",
+      "dependencies": "The construction uses the finite range through index plus one and the indicated powers of the formal polynomial variable.",
+      "hypotheses": "In every nonempty prefix the finite index gains one before evaluation, so each used input index is positive.",
+      "nonvacuity": "The entries at input indices one, two, and three contain successively more even powers and are all used at the recorded witness triple.",
+      "quantifiers": "The type B input specifies each polynomial at every positive input index used by a prefix.",
+      "scope_and_credit": "The even-power inputs come from the type B sentence in Section 5 on printed page 15 of Gy’s paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is one empty subset in degree zero, giving the multiplicative unit. There are no subsets when the degree exceeds the prefix size.",
+      "clause": "elementary-symmetric-prefix",
+      "conclusion": "The resulting polynomial agrees with the subset product sum in Section 3 and with the finite-prefix definition in the frozen statement.",
+      "definitions": "Evaluating the degree-d elementary symmetric polynomial in the finite prefix sums products over subsets of d different positions.",
+      "dependencies": "Mathlib supplies the elementary symmetric polynomial on finite indices and the evaluation map into real polynomials.",
+      "hypotheses": "Each position in a prefix of size m is one of the first m positive indices, and the prefix may have size zero.",
+      "nonvacuity": "Degree one on the prefix of size one gives the first polynomial, which is nonzero by its constant term.",
+      "quantifiers": "The local polynomial operation accepts each natural prefix size and each natural elementary degree used by the difference.",
+      "scope_and_credit": "Gy recalls the standard elementary symmetric functions in Section 3. The degree-k index range and recurrence there specify the k selected positions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When n equals p or p equals j, the degree-zero factor equals one and the remaining products cancel. Empty prefixes are allowed.",
+      "clause": "first-kind-difference",
+      "conclusion": "Lean subtracts the second product from the first, reproducing the sign and each factor of the elementary difference in Conjecture 5.1.",
+      "definitions": "The degrees in both products are n minus p, p minus j, and n minus j. The first product uses prefixes n, p, and n minus one. The second uses n minus one, p minus one, and n.",
+      "dependencies": "The factor order follows the elementary difference displayed in Section 5 on printed page 15. The factors are evaluated by the preceding finite-prefix definition.",
+      "hypotheses": "All those degrees and prefix sizes are nonnegative by the parameter chain. The factors use the fixed even-power input.",
+      "nonvacuity": "At the triple three, two, one, the polynomial has fourth, sixth, eighth, and tenth coefficients equal to two, four, three, and one.",
+      "quantifiers": "The two products are formed anew for every triple satisfying the common parameter range.",
+      "scope_and_credit": "Gy’s first-kind difference is the expression being tested. The conjecture here concerns adjacent coefficients of that difference.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Extending the coefficient list by zeros above degree would add only automatic inequalities. The zero and constant polynomials have no interior indices.",
+      "clause": "adjacent-coefficient-inequality",
+      "conclusion": "Lean places the neighboring product on the left of a less-than-or-equal sign and the central square on the right, matching Gy’s adjacent inequality.",
+      "definitions": "Ordinary polynomial coefficient extraction assigns a zero to every absent power. The neighbors are the coefficients at the immediately previous and next powers.",
+      "dependencies": "The coefficient and natural degree functions come from Mathlib. The mathematical inequality is the ordinary log-concavity rule from Section 1.",
+      "hypotheses": "The lower bound on the index makes its predecessor exact. The strict upper bound identifies the interior of the finite coefficient list through its degree.",
+      "nonvacuity": "At index five for the triple three, two, one, the neighboring coefficients are two and four and the central coefficient is zero. This violates the tested inequality.",
+      "quantifiers": "For each admitted triple Lean checks every natural exponent at least one and strictly below the natural degree of the difference.",
+      "scope_and_credit": "Gy raises this type B coefficient conjecture just before the arbitrary-input question. The nearby parity conjecture in reference eight concerns individual type B Stirling polynomials.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "447dd9941eef86c3d8075e239261fcd4bf85158b51ee1beb7b6c5cefb810fdec",
+  "repository": "lean4human/L4H-20261211-034543-DEFB-GyTypeBFirstKindStirlingDifferenceCoefficientLogConcavity",
+  "reviewer_operation": "site-review-7ctTas52ITm32S_DcYoQY4pw7t-zXbib-8zAJpta9lk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original journal version by René Gy explicitly raises the type B extension after stating the two coefficient questions for the first- and second-kind differences. The frozen first-kind clause uses the complete elementary difference in Section 5, the given type B inputs, the full parameter range, and the consecutive-index inequality recalled in Section 1. Section 3 supplies the prefix and subset product convention. The two translations and the Lean proposition retain the same hypotheses, factor indices, subtraction order, zero coefficients, and inequality direction. The original source reports numerical evidence for the extension.",
+  "source_digest": "fa88b83e1d79c4d4c7e7b9abc1a288e03f10d27b40e928d2129384b259eef4ec",
+  "target_id": "proposition"
+}
