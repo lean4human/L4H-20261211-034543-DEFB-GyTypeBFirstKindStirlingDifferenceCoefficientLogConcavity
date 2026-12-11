@@ -24,6 +24,30 @@
           "value": "本子问考察 Gy 给定的偶次幂输入下，初等对称多项式三重积差的系数对数凹性。相邻系数按多项式变量的连续整数幂次取值。"
         }
       },
+      "review": {
+        "boundary_cases": "The positive parameter bounds justify every index subtraction. The empty prefix and elementary degree zero have the stated conventions. For a zero or constant difference the natural degree is zero and the interior condition has no cases.",
+        "correspondence": {
+          "conclusion": "For each admitted exponent the square of the coefficient at that exponent is at least the product of the immediately previous and next coefficients. The target states the positive assertion tested by the paper.",
+          "correspondence": "The range sum starts at zero and ends at its input index. Evaluation on the finite prefix starts at the first entry. The degree and prefix of each factor, the subtraction order, and the direction of the coefficient inequality agree with the frozen reading.",
+          "definitions": "Section 3 defines the elementary symmetric prefix. Section 5 gives the elementary three-factor difference and the even-power type B input. Section 1 gives ordinary log-concavity at successive coefficient indices.",
+          "hypotheses": "The three integer parameters satisfy one at most j, j at most p, and p at most n. The input sequence is fixed by the type B even-power formula. The tested exponent is positive and strictly below the degree.",
+          "reviewer": "site-review-7ctTas52ITm32S_DcYoQY4pw7t-zXbib-8zAJpta9lk",
+          "scope": "The frozen assertion covers the elementary difference with Gy’s fixed type B input. Gy is credited for the proposal and numerical evidence. The source also asks a second-kind question and a later arbitrary-input question.",
+          "source_statement": "Section 5, printed pages 15 and 16, raises a type B extension of the coefficient log-concavity conjecture just before the more general question. This target is the first-kind assertion in that extension."
+        },
+        "dependencies": "The target uses Mathlib finite sums, elementary symmetric polynomials and ordinary real polynomial operations. Its proposition is defined directly from these objects and the numerical type B formula in the paper.",
+        "domains": "Every allowed positive integer parameter triple and every allowed integer exponent has the corresponding natural number value in Lean. The coefficient ring is the real numbers, and the polynomial variable is formal.",
+        "evidence": {
+          "audit_sha256": "a733a090c04296c906bf7bf93c4b804643705471373cbcd4fa017f0d4aec2d8f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "447dd9941eef86c3d8075e239261fcd4bf85158b51ee1beb7b6c5cefb810fdec"
+        },
+        "nonvacuity": "The choices n equal to three, p equal to two, and j equal to one give a nonzero fourth coefficient. Index five is interior because the sixth coefficient is also nonzero.",
+        "preparer": "site-publication-b5d65c41cdd25a731ae2e8a44681908548e92400",
+        "reviewer": "site-review-7ctTas52ITm32S_DcYoQY4pw7t-zXbib-8zAJpta9lk",
+        "source_sha256": "fa88b83e1d79c4d4c7e7b9abc1a288e03f10d27b40e928d2129384b259eef4ec",
+        "target_digest": "d44e4fe592959cd52a0437f8085912670ecf3191b1f5a907018e31d0e09c3df7"
+      },
       "source": {
         "authors": [
           "René Gy"
@@ -34,7 +58,7 @@
         "revision": "b5d65c41cdd25a731ae2e8a44681908548e92400",
         "sha256": "fa88b83e1d79c4d4c7e7b9abc1a288e03f10d27b40e928d2129384b259eef4ec"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d44e4fe592959cd52a0437f8085912670ecf3191b1f5a907018e31d0e09c3df7"
     }
   }

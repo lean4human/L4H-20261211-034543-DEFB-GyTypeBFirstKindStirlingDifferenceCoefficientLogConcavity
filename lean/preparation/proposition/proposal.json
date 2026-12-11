@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n,p,j$ be integers with $1\\le j\\le p\\le n$.",
+      "id": "parameter-range",
+      "lean_fragment": "  ∀ n p j : ℕ, 1 ≤ j → j ≤ p → p ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use Gy’s type B inputs $x_i(q)=\\sum_{d=0}^{i}q^{2d}$ for $i\\ge 1$",
+      "id": "type-b-input",
+      "lean_fragment": "  let x : ℕ → Polynomial ℝ := fun i =>\n    Finset.sum (Finset.range (i + 1)) (fun d => (Polynomial.X : Polynomial ℝ) ^ (2 * d))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "write $X_m=(x_1,\\ldots,x_m)$, with $X_0$ empty. For $m,d\\ge 0$, let $e_d(X_m)$ denote the elementary symmetric polynomial evaluated at these entries. It sums the products of $d$ distinct entries, with $e_0(X_m)=1$ and $e_d(X_m)=0$ when $d>m$.",
+      "id": "elementary-symmetric-prefix",
+      "lean_fragment": "  let e : ℕ → ℕ → Polynomial ℝ := fun m d =>\n    MvPolynomial.eval (fun i : Fin m => x (i.val + 1))\n      (MvPolynomial.esymm (Fin m) (Polynomial ℝ) d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every triple in the stated range, form the first-kind difference\n\n$$\n\\begin{aligned}\nE^{n,p,j}(q)={}&e_{n-p}(X_n)e_{p-j}(X_p)e_{n-j}(X_{n-1})\\\\\n&-e_{n-p}(X_{n-1})e_{p-j}(X_{p-1})e_{n-j}(X_n).\n\\end{aligned}\n$$",
+      "id": "first-kind-difference",
+      "lean_fragment": "    let difference :=\n      e n (n - p) * e p (p - j) * e (n - 1) (n - j) -\n        e (n - 1) (n - p) * e (p - 1) (p - j) * e n (n - j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $E^{n,p,j}(q)=\\sum_{k\\ge 0} a_k q^k$, including a zero coefficient at each missing power of $q$. Is the coefficient sequence log-concave for every triple? In other words, does $a_k^2\\ge a_{k-1}a_{k+1}$ hold at every integer $k$ with $1\\le k<\\deg_q E^{n,p,j}$? If the difference is identically zero, there are no interior indices.",
+      "id": "adjacent-coefficient-inequality",
+      "lean_fragment": "    ∀ k : ℕ, 1 ≤ k → k < difference.natDegree →\n      difference.coeff (k - 1) * difference.coeff (k + 1) ≤ difference.coeff k ^ 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b5d65c41cdd25a731ae2e8a44681908548e92400",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes the even-power inputs given by Gy and states the elementary symmetric difference and the adjacent coefficient inequality for every admissible parameter triple. Every missing power contributes a zero coefficient.",
+      "credit": "René Gy posed the type B extension and reported numerical evidence in Section 5 of On Certain Products of Three Stirling Numbers, published in Integers in 2026.",
+      "motivation": "Gy reported numerical evidence for log-concavity of the coefficients of the type B triple-product differences. This question asks whether that pattern holds at every interior exponent for the first-kind difference.",
+      "statement": "For every triple in the stated range, form the first-kind difference\n\n$$\n\\begin{aligned}\nE^{n,p,j}(q)={}&e_{n-p}(X_n)e_{p-j}(X_p)e_{n-j}(X_{n-1})\\\\\n&-e_{n-p}(X_{n-1})e_{p-j}(X_{p-1})e_{n-j}(X_n).\n\\end{aligned}\n$$\n\nWrite $E^{n,p,j}(q)=\\sum_{k\\ge 0} a_k q^k$, including a zero coefficient at each missing power of $q$. Is the coefficient sequence log-concave for every triple? In other words, does $a_k^2\\ge a_{k-1}a_{k+1}$ hold at every integer $k$ with $1\\le k<\\deg_q E^{n,p,j}$? If the difference is identically zero, there are no interior indices.",
+      "title": "Gy’s conjecture on coefficient log-concavity of first-kind type B q-Stirling differences"
+    },
+    "zh": {
+      "contribution": "形式化固定 Gy 给出的偶次幂输入，用初等对称多项式定义第一类三重积差，再对每组允许的参数和每个内部幂次写出相邻系数不等式。缺失幂次的系数取零。",
+      "credit": "René Gy 在二〇二六年发表于 Integers 的《关于三个斯特林数的某些乘积》第五节提出 B 型推广并报告数值证据。",
+      "motivation": "Gy 报告了 B 型三重积差的系数具有对数凹性的数值迹象。本题问第一类差式是否在每组允许的参数下、对每个内部幂次都满足这一性质。",
+      "statement": "对给定范围内的每组参数，构造第一类三重积差\n\n$$\n\\begin{aligned}\nE^{n,p,j}(q)={}&e_{n-p}(X_n)e_{p-j}(X_p)e_{n-j}(X_{n-1})\\\\\n&-e_{n-p}(X_{n-1})e_{p-j}(X_{p-1})e_{n-j}(X_n).\n\\end{aligned}\n$$\n\n写成 $E^{n,p,j}(q)=\\sum_{k\\ge 0} a_k q^k$，缺失的 $q$ 的幂次对应系数为零。对每组参数，这个系数列都对数凹吗？具体地说，对每个满足 $1\\le k<\\deg_q E^{n,p,j}$ 的整数 $k$，是否都有 $a_k^2\\ge a_{k-1}a_{k+1}$？若差式恒为零，则没有内部指标。",
+      "title": "Gy 关于 B 型第一类 q-斯特林三重积差的系数对数凹性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-034543-DEFB-GyTypeBFirstKindStirlingDifferenceCoefficientLogConcavity",
+  "review_scope": {
+    "boundary_cases": "The positive parameter bounds justify every index subtraction. The empty prefix and elementary degree zero have the stated conventions. For a zero or constant difference the natural degree is zero and the interior condition has no cases.",
+    "correspondence": {
+      "conclusion": "For each admitted exponent the square of the coefficient at that exponent is at least the product of the immediately previous and next coefficients. The target states the positive assertion tested by the paper.",
+      "correspondence": "The range sum starts at zero and ends at its input index. Evaluation on the finite prefix starts at the first entry. The degree and prefix of each factor, the subtraction order, and the direction of the coefficient inequality agree with the frozen reading.",
+      "definitions": "Section 3 defines the elementary symmetric prefix. Section 5 gives the elementary three-factor difference and the even-power type B input. Section 1 gives ordinary log-concavity at successive coefficient indices.",
+      "hypotheses": "The three integer parameters satisfy one at most j, j at most p, and p at most n. The input sequence is fixed by the type B even-power formula. The tested exponent is positive and strictly below the degree.",
+      "reviewer": "site-review-7ctTas52ITm32S_DcYoQY4pw7t-zXbib-8zAJpta9lk",
+      "scope": "The frozen assertion covers the elementary difference with Gy’s fixed type B input. Gy is credited for the proposal and numerical evidence. The source also asks a second-kind question and a later arbitrary-input question.",
+      "source_statement": "Section 5, printed pages 15 and 16, raises a type B extension of the coefficient log-concavity conjecture just before the more general question. This target is the first-kind assertion in that extension."
+    },
+    "dependencies": "The target uses Mathlib finite sums, elementary symmetric polynomials and ordinary real polynomial operations. Its proposition is defined directly from these objects and the numerical type B formula in the paper.",
+    "domains": "Every allowed positive integer parameter triple and every allowed integer exponent has the corresponding natural number value in Lean. The coefficient ring is the real numbers, and the polynomial variable is formal.",
+    "nonvacuity": "The choices n equal to three, p equal to two, and j equal to one give a nonzero fourth coefficient. Index five is interior because the sixth coefficient is also nonzero.",
+    "preparer": "site-publication-b5d65c41cdd25a731ae2e8a44681908548e92400",
+    "reviewer": "site-review-7ctTas52ITm32S_DcYoQY4pw7t-zXbib-8zAJpta9lk",
+    "source_sha256": "fa88b83e1d79c4d4c7e7b9abc1a288e03f10d27b40e928d2129384b259eef4ec",
+    "target_digest": "d44e4fe592959cd52a0437f8085912670ecf3191b1f5a907018e31d0e09c3df7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "René Gy"
+    ],
+    "locator": "Section 5, printed pages 15–16, at the sentence extending the coefficient log-concavity conjecture to type B. The preceding type B input is on printed page 15, as is the elementary difference in Conjecture 5.1. Section 3, printed page 5, defines the elementary symmetric polynomials.",
+    "path": "README.md",
+    "prior_credit": "René Gy proposed the assertion for the type B differences and reported numerical evidence.",
+    "revision": "b5d65c41cdd25a731ae2e8a44681908548e92400",
+    "sha256": "fa88b83e1d79c4d4c7e7b9abc1a288e03f10d27b40e928d2129384b259eef4ec"
+  },
+  "source_digest": "fa88b83e1d79c4d4c7e7b9abc1a288e03f10d27b40e928d2129384b259eef4ec",
+  "sources": {
+    "README.md": {
+      "sha256": "fa88b83e1d79c4d4c7e7b9abc1a288e03f10d27b40e928d2129384b259eef4ec"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let x : ℕ → Polynomial ℝ := fun i =>\n    Finset.sum (Finset.range (i + 1)) (fun d => (Polynomial.X : Polynomial ℝ) ^ (2 * d))\n  let e : ℕ → ℕ → Polynomial ℝ := fun m d =>\n    MvPolynomial.eval (fun i : Fin m => x (i.val + 1))\n      (MvPolynomial.esymm (Fin m) (Polynomial ℝ) d)\n  ∀ n p j : ℕ, 1 ≤ j → j ≤ p → p ≤ n →\n    let difference :=\n      e n (n - p) * e p (p - j) * e (n - 1) (n - j) -\n        e (n - 1) (n - p) * e (p - 1) (p - j) * e n (n - j)\n    ∀ k : ℕ, 1 ≤ k → k < difference.natDegree →\n      difference.coeff (k - 1) * difference.coeff (k + 1) ≤ difference.coeff k ^ 2\n",
+    "state": "preparing",
+    "target_digest": "d44e4fe592959cd52a0437f8085912670ecf3191b1f5a907018e31d0e09c3df7"
+  },
+  "target_id": "proposition"
+}
